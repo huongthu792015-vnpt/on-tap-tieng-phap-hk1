@@ -178,6 +178,20 @@ mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 4px}
 .frow b{flex:1;min-width:9em;font-family:var(--display);font-size:1.1rem}
 .frow .btn{padding:10px 16px}
 
+/* v7 compact home */
+.tiles.home{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.tiles.home .tile{align-items:center;justify-content:flex-start;text-align:center;gap:4px;padding:10px 6px 8px;border-radius:16px;border-width:2px;border-bottom-width:4px}
+.tiles.home .tile .ic{font-size:1.75rem}
+.tiles.home .tile .tt{display:flex;flex-direction:column;align-items:center;min-width:0}
+.tiles.home .tile b{font-size:.95rem;line-height:1.2}
+.tiles.home .tile .best{font-size:.7rem}
+.tiles.home.exams{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.tiles.home.exams .tile{background:var(--blue);color:#fff;border-color:transparent;padding:8px 4px}
+.tiles.home.exams .tile .ic{display:none}
+.tiles.home.exams .tile .best{color:#E2E9FF}
+.group h2{font-size:1.1rem}
+.top{gap:8px}.top h1{font-size:1.35rem}.vbtn{padding:6px 12px}
+@media (max-width:420px){.top h1{font-size:1.15rem}.top h1 small{font-size:.75rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){.top h1{font-size:1.3rem}.qtext{font-size:1.35rem}.qvis{font-size:3.6rem}}
 </style>
@@ -869,34 +883,27 @@ function examSet(k){
 /* ---------- screens ---------- */
 const app=$('#app');
 function header(){const d=Math.ceil((new Date(2026,10,11)-new Date(new Date().toDateString()))/864e5);
-  return `<div class="top"><span class="flag"><i></i><i></i><i></i></span><h1>Bé Ôn Tiếng Pháp<small>Ôn tập học kỳ I · Lớp 1 (CP)</small></h1><button class="back" data-go="voice" aria-label="Cài đặt giọng đọc">🔊 Giọng đọc</button><span class="stars" id="stars">⭐ ${store.stars}</span></div>
+  return `<div class="top"><span class="flag"><i></i><i></i><i></i></span><h1>Bé Ôn Tiếng Pháp<small>Ôn tập học kỳ I · Lớp 1 (CP)</small></h1><button class="back vbtn" data-go="voice" aria-label="Cài đặt giọng đọc" title="Giọng đọc">🔊</button><span class="stars" id="stars">⭐ ${store.stars}</span></div>
   ${d>0?`<div class="count">⏰ Còn <b>${d} ngày</b> nữa là thi (11 – 12/11). Mỗi ngày ôn một chút nhé!</div>`:d>-2?`<div class="count">🍀 Hôm nay thi rồi! Bé bình tĩnh, cố lên nhé!</div>`:''}`}
 function view(h){app.innerHTML=header()+h;window.scrollTo(0,0)}
 const bar=(t,back='home')=>`<div class="bar"><button class="back" data-go="${back}">← Quay lại</button><h2>${t}</h2></div>`;
 app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)ROUTES[g.dataset.go]()});
 const best=k=>store.best[k]?`<span class="best">⭐ Tốt nhất: ${store.best[k]}</span>`:'';
-const tile=(go,ic,t,em,c)=>`<button class="tile ${c}" data-go="${go}"><span class="ic">${ic}</span><b>${t}</b><em>${em}</em>${best(go)}</button>`;
 const exl=list=>`<div class="ex">${list.map(s=>`<button class="exl" data-s="${sid(s)}">🔊 <b>${s}</b></button>`).join('')}</div>`;
 
-function home(){view(`
-<section class="group"><h2>📚 Từ vựng <span>mục 7 · vở đỏ</span></h2><div class="tiles">
-${tile('colors','🎨','Màu sắc','les couleurs','c1')}${tile('animals','🐸','Con vật','les animaux','c4')}
-${tile('numbers','🔢','Số đếm 1 – 20','les nombres','c3')}${tile('school','🎒','Đồ dùng học tập','la trousse, le cahier…','c2')}
-${tile('room','🛏️','Đồ vật trong phòng','la chambre, le lit…','c1')}${tile('village','🏘️','Làng quê','le village, le pont…','c4')}
-${tile('maison','🏡','Ngôi nhà','le toit, la cheminée…','c2')}${tile('jours','📅','Các ngày trong tuần','lundi, mardi…','c3')}${tile('corps','🧍','Bộ phận cơ thể','la tête, le nez…','c1')}</div></section>
-<section class="group"><h2>🧩 Ngữ pháp <span>mỗi phần trên 30 câu</span></h2><div class="tiles">
-${tile('conj','🕺','Chia động từ','aller, fermer, monter, sauter, danser, voler','c3')}${tile('aller','🚶','Động từ Aller','je vais, tu vas… · mục 1','c1')}${tile('verbs','🚪','Động từ hành động','ouvre, ferme, monte… · mục 1','c2')}
-${tile('adj','🐊','Tính từ: giống & số','petit → petite → petits · mục 2','c4')}${tile('allera','🗺️','au, à la, à l\', aux','je vais au parc, je joue aux cartes','c3')}${tile('dude','🔗','de, du, de la, des','le cartable du garçon','c1')}${tile('pos','📦','Vị trí','sur, sous, devant, derrière…','c2')}
-${tile('ilya','👝','Dans … il y a …','dans la trousse, il y a…','c4')}${tile('cest','👉','C\'est – Ce sont','mục 5','c1')}${tile('pron','👦','Il est – Ils sont','mục 6','c2')}</div></section>
-<section class="group"><h2>🎯 Luyện tập thêm</h2><div class="tiles">${tile('phon','👂','Phát âm','nghe chọn từ, âm câm, tìm âm','c4')}${tile('match','🔀','Nối từ','nối từ với hình, với nghĩa','c1')}${tile('fill','✏️','Điền từ còn thiếu','bé tự viết từ vào chỗ trống','c3')}</div></section>
-<section class="group"><h2>💬 Hỏi – đáp, Nói, Viết, Đọc</h2><div class="tiles">
-${tile('qa','❓','Trả lời câu hỏi','Comment…? Où…? Qui…? · mục 3','c3')}${tile('speak','🎤','Luyện nói','nghe rồi nói theo','c4')}
-${tile('spell','✍️','Viết từ','ghép chữ cái','c1')}${tile('build','🧱','Xếp câu','ghép từ thành câu','c2')}
-${tile('read','📖','Luyện đọc',READS.length+' bài đọc ngắn · mục 8','c3')}</div></section>
-<section class="group"><h2>🏆 Thi thử <span>5 bộ đề · 40 câu trộn tất cả các phần</span></h2><div class="tiles exams">
-${Array.from({length:EXAM_N},(_,k)=>`<button class="tile big" data-go="exam${k+1}"><span class="ic">📝</span><span style="display:flex;flex-direction:column;gap:2px"><b>Đề ${k+1}</b><em>40 câu</em>${best('exam'+(k+1))}</span></button>`).join('')}
-</div></section>
-<p class="note">Mẹo cho bố mẹ: bấm 🔊 để nghe phát âm. Mỗi ngày bé chơi 2–3 phần, cuối buổi làm một đề thi thử. Thứ tự câu trong đề đổi sau mỗi lần làm.</p>`)}
+/* Trang chủ: muốn thêm chủ đề mới, chỉ cần thêm một dòng [mã, biểu tượng, tên] vào nhóm phù hợp. */
+const HOME=[
+ {h:'📚 Từ vựng',items:[['colors','🎨','Màu sắc'],['animals','🐸','Con vật'],['numbers','🔢','Số đếm'],['school','🎒','Đồ dùng học tập'],
+   ['room','🛏️','Trong phòng'],['village','🏘️','Làng quê'],['maison','🏡','Ngôi nhà'],['jours','📅','Ngày trong tuần'],['corps','🧍','Cơ thể']]},
+ {h:'🧩 Ngữ pháp',items:[['conj','🕺','Chia động từ'],['aller','🚶','Aller'],['verbs','🚪','Động từ'],['adj','🐊','Tính từ'],
+   ['allera','🗺️','au, à la, aux'],['dude','🔗','du, de la, des'],['pos','📦','Vị trí'],['ilya','👝','Il y a'],['cest','👉','C\'est, Ce sont'],['pron','👦','Il, Elle, Ils']]},
+ {h:'🎯 Luyện tập',items:[['phon','👂','Phát âm'],['match','🔀','Nối từ'],['fill','✏️','Điền từ'],['qa','❓','Hỏi – đáp'],
+   ['speak','🎤','Luyện nói'],['spell','✍️','Viết từ'],['build','🧱','Xếp câu'],['read','📖','Luyện đọc']]},
+ {h:'🏆 Thi thử',exam:1,items:Array.from({length:EXAM_N},(_,k)=>['exam'+(k+1),'📝','Đề '+(k+1)])}];
+const TONES=['c1','c4','c3','c2'];
+const tile=(go,ic,t,em,c)=>`<button class="tile ${c||''}" data-go="${go}"><span class="ic">${ic}</span><span class="tt"><b>${t}</b>${best(go)}</span></button>`;
+function home(){view(HOME.map((g,gi)=>`<section class="group"><h2>${g.h}</h2><div class="tiles home${g.exam?' exams':''}">${g.items.filter(([k])=>ROUTES[k]).map(([k,ic,t])=>tile(k,ic,t,'',TONES[gi%4])).join('')}</div></section>`).join('')
+ +`<p class="note">Bấm 🔊 để nghe phát âm. Mỗi ngày bé chơi 2–3 phần, cuối buổi làm một đề thi thử (40 câu, thứ tự đổi sau mỗi lần).</p>`)}
 
 function lessonCards(list,key){
   view(bar(TITLES[key])+`<div class="card"><h3>Học từ mới</h3><p class="note">Bấm vào thẻ để nghe và đọc theo.</p>

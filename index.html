@@ -1,12 +1,7 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ứng dụng ôn thi giữa kỳ I tiếng Pháp lớp 1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bé ôn tiếng Pháp">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Bé Ôn Tiếng Pháp Lớp 1</title>
+<meta name="claude:search" content="Ứng dụng ôn tập tiếng Pháp lớp 1 cho trẻ em, có phát âm. Bé học từ vựng theo chủ đề, chia động từ, au/aux, du/de la, tính từ, vị trí, rồi làm câu đố, nối từ, điền từ, luyện nói, đọc và đề thi thử để nhận sao. Giao diện thẻ màu như sổ tay ôn thi.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -151,12 +146,42 @@ mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 4px}
 .passage .hear{padding:2px 10px;margin-left:4px}
 .vrow{align-items:center}.vrow.on{outline:3px solid var(--green)}.vrow .btn{padding:6px 12px;font-size:.9rem}
 .steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-weight:600}
+/* v6 */
+.emo svg.pic{height:4rem;width:auto}.qvis svg.pic{height:9rem;width:auto}.opt svg.pic,.mb svg.pic{height:4.2rem;width:auto}
+.exl svg{width:2.4rem;height:2.4rem;flex:none}
+.cal{display:inline-flex;flex-direction:column;width:1.25em;height:1.25em;border-radius:.18em;background:#fff;border:.04em solid #c8d1e4;overflow:hidden;color:#1B2747;font-family:var(--display);font-weight:800;vertical-align:middle;line-height:1}
+.cal::before{content:"";height:.28em;background:#E5484D;flex:none}
+.cal i{font-style:normal;flex:1;display:flex;align-items:center;justify-content:center;font-size:.45em}
+.scene{position:relative;display:inline-block;width:18em;height:14em;font-size:10px;max-width:100%;border-bottom:.3em solid var(--line);flex:none;isolation:isolate;vertical-align:middle}
+.scene>span{position:absolute;line-height:1;display:block}
+.scene svg{width:100%!important;height:100%!important;display:block}
+.scene .sem{font-size:8.5em}
+.qvis .scene{font-size:11px}.opt .scene{font-size:8px}.f .scene{font-size:7px}.mb .scene{font-size:6.5px}.exl .scene{font-size:3.4px}
+.conj{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.conj .exl{justify-content:space-between;align-items:center}.conj .exl b{font-size:1.15rem}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mb{background:var(--chip);border:3px solid var(--line);border-radius:16px;padding:8px;min-height:60px;font-family:var(--display);font-weight:700;font-size:1.15rem;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.mb.sel{border-color:var(--blue);background:var(--paper)}
+.mb.ok{background:var(--okbg);border-color:var(--green);opacity:.7}
+.mb.no{border-color:var(--red);animation:shake .35s}
+.mb .emo{font-size:2.3rem}
+.inrow{display:flex;gap:10px;width:100%;max-width:440px}
+.inrow input{flex:1;min-width:0;font-family:var(--display);font-size:1.4rem;font-weight:700;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--paper);color:var(--ink)}
+.inrow input:focus{outline:none;border-color:var(--blue)}
+.inrow input.ok{border-color:var(--green);background:var(--okbg)}.inrow input.no{border-color:var(--red);background:var(--nobg)}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.acc .lt{width:44px;height:44px;font-size:1.3rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:800;min-height:36px}
+.chip.on{background:var(--sun);color:var(--sunInk)}
+.frow b{flex:1;min-width:9em;font-family:var(--display);font-size:1.1rem}
+.frow .btn{padding:10px 16px}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){.top h1{font-size:1.3rem}.qtext{font-size:1.35rem}.qvis{font-size:3.6rem}}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-</head>
-<body>
+
 <div class="wrap" id="app"></div>
 
 <script>
@@ -333,17 +358,17 @@ const ALLERA_BANK=PLACES.flatMap((pl,i)=>[1,4].map(o=>{const [s,v]=ALLER[(i+o)%6
 const ADJ={petit:["petit","petite","petits","petites","nhỏ"],grand:["grand","grande","grands","grandes","to, lớn"],
 vert:["vert","verte","verts","vertes","xanh lá"],bleu:["bleu","bleue","bleus","bleues","xanh dương"],noir:["noir","noire","noirs","noires","đen"],
 gris:["gris","grise","gris","grises","xám"],blanc:["blanc","blanche","blancs","blanches","trắng"],rouge:["rouge","rouge","rouges","rouges","đỏ"],
-jaune:["jaune","jaune","jaunes","jaunes","vàng"],rose:["rose","rose","roses","roses","hồng"],marron:["marron","marron","marron","marron","nâu"],orange:["orange","orange","orange","orange","cam"],violet:["violet","violette","violets","violettes","tím"]};
+jaune:["jaune","jaune","jaunes","jaunes","vàng"],rose:["rose","rose","roses","roses","hồng"],marron:["marron","marron","marron","marron","nâu"],beau:["beau","belle","beaux","belles","đẹp"],orange:["orange","orange","orange","orange","cam"],violet:["violet","violette","violets","violettes","tím"]};
 const NOUNS=[
-{w:"le garçon",g:"m",p:0,e:"👦",a:["petit","grand"]},{w:"la fille",g:"f",p:0,e:"👧",a:["petit","grand"]},
+{w:"le garçon",g:"m",p:0,e:"👦",a:["petit","grand","beau"]},{w:"la fille",g:"f",p:0,e:"👧",a:["petit","grand","beau"]},
 {w:"le crocodile",g:"m",p:0,e:"🐊",a:["vert","grand"]},{w:"la grenouille",g:"f",p:0,e:"🐸",a:["vert","petit"]},
 {w:"les crocodiles",g:"m",p:1,e:"🐊🐊",a:["vert","grand"]},{w:"les grenouilles",g:"f",p:1,e:"🐸🐸",a:["vert","petit"]},
 {w:"le chat",g:"m",p:0,e:"🐈‍⬛",a:["noir","petit"]},{w:"la souris",g:"f",p:0,e:"🐭",a:["gris","petit"]},
 {w:"le soleil",g:"m",p:0,e:"☀️",a:["jaune","grand"]},{w:"la pomme",g:"f",p:0,e:"🍎",a:["rouge","petit"]},
 {w:"les pommes",g:"f",p:1,e:"🍏🍏",a:["vert","petit"]},{w:"la voiture",g:"f",p:0,e:"🚙",a:["bleu","petit"]},
 {w:"les éléphants",g:"m",p:1,e:"🐘🐘",a:["gris","grand"]},{w:"le lapin",g:"m",p:0,e:"🐇",a:["blanc","petit"]},
-{w:"les lapins",g:"m",p:1,e:"🐇🐇",a:["blanc","petit"]},{w:"la fleur",g:"f",p:0,e:"🌸",a:["rose","petit"]},
-{w:"les fleurs",g:"f",p:1,e:"🌼🌼",a:["jaune"]},{w:"les crayons",g:"m",p:1,e:"✏️✏️",a:["jaune","petit"]},
+{w:"les lapins",g:"m",p:1,e:"🐇🐇",a:["blanc","petit"]},{w:"la fleur",g:"f",p:0,e:"🌸",a:["rose","petit","beau"]},
+{w:"les fleurs",g:"f",p:1,e:"🌼🌼",a:["jaune","beau"]},{w:"les crayons",g:"m",p:1,e:"✏️✏️",a:["jaune","petit"]},
 {w:"la gomme",g:"f",p:0,svg:"gomme",a:["rose","petit"]},{w:"le cartable",g:"m",p:0,e:"🎒",a:["rouge","grand"]},
 {w:"le lit",g:"m",p:0,e:"🛏️",a:["grand","blanc"]},{w:"la table",g:"f",p:0,svg:"table",a:["marron","petit"]},
 {w:"la chambre",g:"f",p:0,svg:"chambre",a:["bleu","grand"]},{w:"les chaises",g:"f",p:1,e:"🪑🪑",a:["marron","petit"]},
@@ -357,7 +382,8 @@ const NOUNS=[
 {w:"le cochon",g:"m",p:0,e:"🐖",a:["rose"]},{w:"les cochons",g:"m",p:1,e:"🐖🐖",a:["rose"]},
 {w:"l'aubergine",g:"f",p:0,e:"🍆",a:["violet"]},{w:"le raisin",g:"m",p:0,e:"🍇",a:["violet"]},{w:"les aubergines",g:"f",p:1,e:"🍆🍆",a:["violet"]},
 {w:"la carotte",g:"f",p:0,e:"🥕",a:["orange"]},{w:"les carottes",g:"f",p:1,e:"🥕🥕",a:["orange"]},{w:"le poisson",g:"m",p:0,e:"🐠",a:["orange","petit"]},
-{w:"l'ours",g:"m",p:0,e:"🐻",a:["marron","grand"]},{w:"les ours",g:"m",p:1,e:"🐻🐻",a:["marron"]}];
+{w:"l'ours",g:"m",p:0,e:"🐻",a:["marron","grand"]},{w:"les ours",g:"m",p:1,e:"🐻🐻",a:["marron"]},
+{w:"la maison",g:"f",p:0,e:"🏠",a:["beau","petit","grand"]},{w:"les maisons",g:"f",p:1,e:"🏠🏠",a:["beau","petit"]},{w:"le jardin",g:"m",p:0,e:"🌷",a:["beau","grand"]},{w:"le château",g:"m",p:0,e:"🏰",a:["beau","grand"]},{w:"les châteaux",g:"m",p:1,e:"🏰🏰",a:["beau","grand"]},{w:"la robe",g:"f",p:0,e:"👗",a:["beau","rose","bleu"]},{w:"les robes",g:"f",p:1,e:"👗👗",a:["beau","rouge"]},{w:"le papillon",g:"m",p:0,e:"🦋",a:["beau","bleu","petit"]},{w:"les papillons",g:"m",p:1,e:"🦋🦋",a:["beau","jaune"]},{w:"les chiens",g:"m",p:1,e:"🐕🐕",a:["grand","marron"]},{w:"la girafe",g:"f",p:0,e:"🦒",a:["grand","jaune"]},{w:"les girafes",g:"f",p:1,e:"🦒🦒",a:["grand"]}];
 const ADJ_BANK=NOUNS.flatMap(n=>n.a.map(a=>({n,a})));
 const formIdx=n=>(n.g==='f'?1:0)+(n.p?2:0);
 const pron=n=>n.p?(n.g==='f'?'Elles':'Ils'):(n.g==='f'?'Elle':'Il');
@@ -452,6 +478,7 @@ const SPEAK=[["Bonjour !","Xin chào!","👋"],["Au revoir !","Tạm biệt!","�
 
 /* ---------- visuals ---------- */
 function vis(it){
+  if(it.h)return `<span class="emo">${it.h}</span>`;
   if(it.hex)return `<span class="sw" style="background:${it.hex}"></span>`;
   if(it.n)return `<span class="num">${it.n}</span>`;
   if(it.svg)return `<span class="emo">${SVG[it.svg]}</span>`;
@@ -468,15 +495,15 @@ const vocabBank=list=>list.flatMap(it=>[()=>qSeeWord(list,it),()=>qListenPick(li
 function qAller({s,v,pl}){const opts=["vais","vas","va","vont"];
   return {instr:"Chọn dạng đúng của động từ aller",visual:pl.e,text:`${s} <span class="blank">___</span> ${goTo(pl)}.`,opts,ans:opts.indexOf(v),after:`${s} ${v} ${goTo(pl)}.`,
   explain:`${s} → <b>${v}</b>. Nhớ: je vais, tu vas, il/elle va, ils/elles vont.`}}
-function qAllerA({s,v,pl}){const opts=["au","à la","à l'","à"];const corr=PREP[pl.t];
-  return {instr:`Đi đến ${pl.vi}: chọn từ đúng`,visual:pl.e,text:`${s} ${v} <span class="blank">___</span> ${pl.n}.`,opts,ans:opts.indexOf(corr),after:`${s} ${v} ${goTo(pl)}.`,
-  explain:`Vì là <b>${pl.p}</b> nên dùng <b>${corr}</b> (${pl.t==='m'?'à + le = au':pl.t==='f'?'à + la = à la':pl.t==='l'?"à + l' = à l'":'à + tên thành phố'}).`}}
+function qAllerA({s,v,pl}){const opts=["au","à la","à l'","aux","à"];const corr=PREP[pl.t];
+  return {instr:pl.game?`Chơi ${pl.vi}: chọn từ đúng`:`Đi đến ${pl.vi}: chọn từ đúng`,visual:pl.e,text:`${s} ${v} <span class="blank">___</span> ${pl.n}.`,opts,ans:opts.indexOf(corr),after:`${s} ${v} ${goTo(pl)}.`,
+  explain:`Vì là <b>${pl.p}</b> nên dùng <b>${corr}</b> (${pl.t==='m'?'à + le = au':pl.t==='f'?'à + la = à la':pl.t==='l'?"à + l' = à l'":pl.t==='p'?'à + les = aux':'à + tên thành phố'}).`}}
 function qVerb(it){const blank=it.s.replace(new RegExp('\\b'+it.v+'\\b'),'<span class="blank">___</span>');const others=sample(VERBS.filter(x=>x.fr!==it.v),2).map(x=>x.fr);const opts=shuffle([it.v,...others]);
   return {instr:"Nhìn tranh, chọn động từ đúng",visual:it.e,text:blank,sub:it.vi,opts,ans:opts.indexOf(it.v),after:it.s,explain:`<b>${it.v}</b> = ${VERBS.find(x=>x.fr===it.v).vi}. ${it.s}`}}
 function qVerbMean(v){const opts=shuffle([v,...sample(VERBS.filter(x=>x!==v),2)]);
   return {instr:"Từ này nghĩa là gì?",text:v.fr,say:v.fr,opts:opts.map(x=>x.vi),ans:opts.indexOf(v),explain:`<b>${v.fr}</b> = ${v.vi}`}}
 function qAdj({n,a}){const f=ADJ[a];const corr=f[formIdx(n)];const opts=shuffle([...new Set(f.slice(0,4))]);const verb=n.p?'sont':'est';
-  const rule=(a==='marron'||a==='orange')?a+' không bao giờ đổi':['giống đực, số ít → giữ nguyên','giống cái (la) → thêm e','giống đực, số nhiều (les) → thêm s','giống cái, số nhiều (les) → thêm es'][formIdx(n)];
+  const rule=adjRule(a,formIdx(n));
   if(opts.length<2)opts.push(f[0]+'e',f[0]+'s');
   return {instr:`Chọn tính từ đúng (${f[4]})`,visual:nvis(n),text:`${cap(n.w)} ${verb} <span class="blank">___</span>.`,opts:shuffle(opts),get ans(){return this.opts.indexOf(corr)},after:`${cap(n.w)} ${verb} ${corr}.`,
   explain:`${cap(n.w)}: ${rule} → <b>${corr}</b>`}}
@@ -512,21 +539,302 @@ function qIlya(x,type){const full=ilyaS(x);
   const opts=shuffle([full,`Dans ${x.pl.d}, il y a ${wrongA} ${x.w}.`,`Dans ${x.pl.d}, il y a ${other[0]} ${other[1]}.`]);
   return {instr:"Nhìn hình, chọn câu đúng",visual:vis,opts,ans:opts.indexOf(full),after:full,explain:full}}
 
+/* ===== v6: ngôi nhà, ngày, cơ thể, chia động từ, aux, de/du, vị trí, phát âm, nối từ, điền từ ===== */
+function hiSVG(vb,order,P,hl,single,rings){
+  const outline=s=>s.replace(/ stroke(-width|-dasharray)?="[^"]*"/g,'').replace(/fill="[^"]*"/g,'fill="none" stroke="#E5484D" stroke-width="2.2"');
+  let out='';
+  for(const k of order){const sh=P[k];
+    if(!hl){out+=sh.join('');continue}
+    if(k===hl){const on=single.includes(k)?[sh[0]]:sh;const off=sh.filter(x=>!on.includes(x));
+      out+=`<g opacity=".3">${off.join('')}</g>`+on.join('')+on.map(outline).join('')}
+    else out+=`<g opacity=".3">${sh.join('')}</g>`}
+  if(hl&&rings[hl]){const [x,y,r]=rings[hl];out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-dasharray="3 2"/>`}
+  return `<svg class="pic" viewBox="${vb}">${out}</svg>`}
+const HOUSEP={
+ cour:['<rect x="0" y="80" width="62" height="10" fill="#C9C2B3"/>'],
+ jardin:['<rect x="62" y="74" width="38" height="16" fill="#6BC57A"/><circle cx="70" cy="79" r="2.6" fill="#FF7EB6"/><circle cx="80" cy="85" r="2.6" fill="#FFC53D"/><circle cx="92" cy="79" r="2.6" fill="#E5484D"/>'],
+ cheminee:['<rect x="58" y="14" width="9" height="20" fill="#A0522D"/>'],
+ mur:['<rect x="18" y="38" width="54" height="42" fill="#F3E3C3"/>'],
+ toit:['<polygon points="10,40 45,12 80,40" fill="#E5484D"/>'],
+ fenetre:['<rect x="56" y="46" width="11" height="11" fill="#8EC5FF"/>','<rect x="23" y="46" width="11" height="11" fill="#8EC5FF"/>'],
+ porte:['<rect x="39" y="54" width="12" height="20" fill="#8B5A2B"/><circle cx="48.5" cy="64" r="1" fill="#FFC53D"/>'],
+ escalier:['<rect x="36" y="74" width="18" height="3" fill="#9AA0A6"/><rect x="33" y="77" width="24" height="3" fill="#7E858F"/>']};
+const houseSVG=hl=>hiSVG('0 0 100 90',['cour','jardin','cheminee','mur','toit','fenetre','porte','escalier'],HOUSEP,hl,['fenetre'],{cheminee:[62.5,22,13],escalier:[45,77,12],fenetre:[61.5,51.5,10]});
+const BODYP={
+ jambe:['<rect x="52" y="84" width="9" height="38" rx="3" fill="#3a3f47"/>','<rect x="39" y="84" width="9" height="38" rx="3" fill="#3a3f47"/>'],
+ genou:['<circle cx="56.5" cy="103" r="4" fill="#5b6270"/>','<circle cx="43.5" cy="103" r="4" fill="#5b6270"/>'],
+ pied:['<ellipse cx="59" cy="125" rx="8" ry="4.5" fill="#E5484D"/>','<ellipse cx="41" cy="125" rx="8" ry="4.5" fill="#E5484D"/>'],
+ torse:['<rect x="36" y="48" width="28" height="38" rx="7" fill="#2F5BEA"/>'],
+ ventre:['<ellipse cx="50" cy="74" rx="11" ry="9" fill="#4C74F0"/>'],
+ bras:['<rect x="66" y="51" width="10" height="31" rx="5" fill="#2F5BEA"/>','<rect x="24" y="51" width="10" height="31" rx="5" fill="#2F5BEA"/>'],
+ main:['<circle cx="71" cy="86" r="5.5" fill="#F5C9A6"/>','<circle cx="29" cy="86" r="5.5" fill="#F5C9A6"/>'],
+ cou:['<rect x="45" y="42" width="10" height="8" fill="#F5C9A6"/>'],
+ oreille:['<ellipse cx="66.5" cy="29" rx="3.5" ry="5.5" fill="#F0B992"/>','<ellipse cx="33.5" cy="29" rx="3.5" ry="5.5" fill="#F0B992"/>'],
+ tete:['<circle cx="50" cy="28" r="16" fill="#F5C9A6"/>'],
+ cheveux:['<path d="M33 27 Q34 9 50 9 Q66 9 67 27 Q62 15 50 16 Q38 15 33 27Z" fill="#5B3A1E"/>'],
+ oeil:['<circle cx="44" cy="27" r="2.3" fill="#1B2747"/>','<circle cx="56" cy="27" r="2.3" fill="#1B2747"/>'],
+ nez:['<path d="M50 29 L47 35 L52.5 35Z" fill="#E0A07E"/>'],
+ bouche:['<path d="M44 38 Q50 44 56 38 Q50 40.5 44 38Z" fill="#C2410C"/>']};
+const bodySVG=hl=>hiSVG(['tete','cheveux','oeil','nez','bouche','oreille'].includes(hl)?'24 4 52 46':'0 0 100 135',['jambe','genou','pied','torse','ventre','bras','main','cou','oreille','tete','cheveux','oeil','nez','bouche'],BODYP,hl,
+ ['jambe','genou','pied','bras','main','oreille'],{oeil:[50,27,11],nez:[49.5,32,7],bouche:[50,39.5,8],cou:[50,46,8],main:[71,86,9],pied:[59,125,11],genou:[56.5,103,8],oreille:[66.5,29,9]});
+
+const MAISON=[["le toit","toit","mái nhà","toit"],["la cheminée","cheminée","ống khói","cheminee"],["le mur","mur","bức tường","mur"],["la porte","porte","cửa ra vào","porte"],
+ ["la fenêtre","fenêtre","cửa sổ","fenetre"],["l'escalier","escalier","cầu thang, bậc thềm","escalier"],["la cour","cour","cái sân","cour"],["le jardin","jardin","khu vườn","jardin"]]
+ .map(([fr,w,vi,p])=>({fr,w,vi,h:houseSVG(p)}))
+ .concat(mk([["la maison","maison","ngôi nhà","🏠"],["le salon","salon","phòng khách","🛋️"],["la cuisine","cuisine","nhà bếp","🍳"],["la salle de bain","salle de bain","phòng tắm","🛁"],
+ ["la chambre","chambre","phòng ngủ",null,"chambre"],["le garage","garage","nhà để xe","🚗"],["la boîte aux lettres","boîte aux lettres","hộp thư","📫"],["la clé","clé","chìa khóa","🔑"]]));
+const JOURS=[["lundi","thứ Hai","T2"],["mardi","thứ Ba","T3"],["mercredi","thứ Tư","T4"],["jeudi","thứ Năm","T5"],["vendredi","thứ Sáu","T6"],["samedi","thứ Bảy","T7"],["dimanche","Chủ nhật","CN"]]
+ .map(([fr,vi,ab],i)=>({fr,w:fr,vi,i,h:`<span class="cal"><i>${ab}</i></span>`}));
+const CORPS=[["la tête","tête","cái đầu","tete"],["les cheveux","cheveux","tóc","cheveux"],["les yeux","yeux","đôi mắt (un œil: một mắt)","oeil"],["le nez","nez","cái mũi","nez"],
+ ["la bouche","bouche","cái miệng","bouche"],["l'oreille","oreille","cái tai","oreille"],["le cou","cou","cái cổ","cou"],["le ventre","ventre","cái bụng","ventre"],["le bras","bras","cánh tay","bras"],
+ ["la main","main","bàn tay","main"],["la jambe","jambe","cái chân","jambe"],["le genou","genou","đầu gối","genou"],["le pied","pied","bàn chân","pied"]]
+ .map(([fr,w,vi,p])=>({fr,w,vi,h:bodySVG(p)}))
+ .concat(mk([["les dents","dents","răng","🦷"],["le doigt","doigt","ngón tay","☝️"]]));
+
+/* --- chia động từ --- */
+const PRONS=[["Je"],["Tu"],["Il"],["Elle"],["Nous"],["Vous"],["Ils"],["Elles"]];
+const PIDX=[0,1,2,2,3,4,5,5];
+const CONJV={
+ aller:{vi:"đi",f:["vais","vas","va","allons","allez","vont"],e:"🚶",c:["à l'école","au parc","à la piscine","au zoo","à la maison","au marché","à la plage","au cinéma"]},
+ fermer:{vi:"đóng",f:["ferme","fermes","ferme","fermons","fermez","ferment"],e:"🚪",c:["la porte","la fenêtre","le livre","la trousse","le cartable","la boîte","les yeux","la porte du garage"]},
+ monter:{vi:"đi lên, trèo lên",f:["monte","montes","monte","montons","montez","montent"],e:"🧗",c:["l'escalier","dans le bus","sur la chaise","dans l'arbre","l'escalier","dans la voiture","sur le lit","dans le train"]},
+ sauter:{vi:"nhảy, bật lên",f:["saute","sautes","saute","sautons","sautez","sautent"],e:"🐸",c:["dans l'eau","sur le lit","très haut","à la corde","dans la cour","comme un lapin","comme une grenouille","dans le jardin"]},
+ danser:{vi:"nhảy múa",f:["danse","danses","danse","dansons","dansez","dansent"],e:"💃",c:["avec maman","à la fête","dans le salon","avec papa","dans la classe","le samedi","avec Lan","dans la cour"]},
+ voler:{vi:"bay",f:["vole","voles","vole","volons","volez","volent"],e:"🐦",c:["comme un oiseau","dans le ciel","au-dessus de la maison","très haut","dans le ciel","comme des papillons","au-dessus du jardin","dans le ciel bleu"]}};
+const CONJ_BANK=Object.entries(CONJV).flatMap(([inf,v])=>PRONS.map(([P],j)=>({inf,v,P,j,form:v.f[PIDX[j]],c:v.c[j]})));
+function qConj(x,type){const v=x.v,er=x.inf!=='aller',full=`${x.P} ${x.form} ${x.c}.`,fi=PIDX[x.j];
+  const rule=er?`${x.inf}: bỏ -er, ${x.P.toLowerCase()} thêm đuôi <b>-${x.form.slice(x.inf.length-2)}</b> → <b>${x.form}</b>`:`aller đặc biệt: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont`;
+  const uniq=[1,3,4,5].includes(fi)||(!er&&fi===0);
+  if(type===1&&uniq){const pl=(x.P==='Elles'?'Elles':'Ils');const opts=shuffle(["Je","Tu","Nous","Vous",pl]);
+    return {instr:"Chọn đại từ đúng",visual:v.e,text:`<span class="blank">___</span> ${x.form} ${x.c}.`,sub:`(${x.inf}: ${v.vi})`,opts,ans:opts.indexOf(x.P),after:full,explain:`${rule}`}}
+  const opts=shuffle([x.form,...sample([...new Set(v.f)].filter(f=>f!==x.form),3)]);
+  return {instr:`Chia động từ ${x.inf}`,visual:v.e,text:`${x.P} <span class="blank">___</span> ${x.c}.`,sub:`(${x.inf}: ${v.vi})`,opts,ans:opts.indexOf(x.form),after:full,explain:rule}}
+
+/* --- au, à la, à l', aux --- */
+PREP.p="aux";
+const ALLER2=[["Je","vais"],["Tu","vas"],["Il","va"],["Elle","va"],["Nous","allons"],["Vous","allez"],["Ils","vont"],["Elles","vont"]];
+const JOUER=[["Je","joue"],["Tu","joues"],["Il","joue"],["Elle","joue"],["Nous","jouons"],["Vous","jouez"],["Ils","jouent"],["Elles","jouent"]];
+const PLACES_P=[{p:"les toilettes",n:"toilettes",t:"p",e:"🚻",vi:"nhà vệ sinh"},{p:"les champs",n:"champs",t:"p",e:"🌾",vi:"cánh đồng"},
+ {p:"les États-Unis",n:"États-Unis",t:"p",e:"🗽",vi:"nước Mỹ"},{p:"les Pays-Bas",n:"Pays-Bas",t:"p",e:"🌷",vi:"Hà Lan"}];
+const GAMES=[{p:"le ballon",n:"ballon",t:"m",e:"⚽",vi:"bóng"},{p:"le train",n:"train",t:"m",e:"🚂",vi:"tàu hỏa"},{p:"le yoyo",n:"yoyo",t:"m",e:"🪀",vi:"yo-yo"},
+ {p:"la poupée",n:"poupée",t:"f",e:"🪆",vi:"búp bê"},{p:"la marelle",n:"marelle",t:"f",e:"🔢",vi:"nhảy lò cò"},{p:"la console",n:"console",t:"f",e:"🎮",vi:"điện tử"},
+ {p:"l'ordinateur",n:"ordinateur",t:"l",e:"💻",vi:"máy tính"},{p:"les cartes",n:"cartes",t:"p",e:"🃏",vi:"bài"},{p:"les billes",n:"billes",t:"p",e:"🔵🟢",vi:"bi"},
+ {p:"les échecs",n:"échecs",t:"p",e:"♟️",vi:"cờ vua"},{p:"les cubes",n:"cubes",t:"p",e:"🧱",vi:"xếp hình"}].map(g=>({...g,game:1}));
+const AUX_BANK=[...PLACES_P.flatMap((pl,i)=>[0,5].map(o=>{const [s,v]=ALLER2[(i+o)%8];return {s,v,pl}})),
+ ...GAMES.flatMap((pl,i)=>[0,3].map(o=>{const [s,v]=JOUER[(i*3+o)%8];return {s,v,pl}}))];
+
+/* --- de, d', du, de la, de l', des --- */
+const DE_T={m:"du",f:"de la",l:"de l'",p:"des",c:"de",v:"d'"};
+const DE_RULE={m:"de + le = du",f:"de + la = de la",l:"de + l' = de l'",p:"de + les = des",c:"de + tên riêng → de",v:"de + tên bắt đầu bằng nguyên âm → d'"};
+const deJoin=(t,n)=>(t==='l'||t==='v')?DE_T[t]+n:DE_T[t]+' '+n;
+const DE_BANK=[
+["C'est le cartable","garçon","m","🎒👦","Đây là cặp sách của bạn trai."],["C'est la poupée","fille","f","🪆👧","Đây là búp bê của bạn gái."],
+["C'est le livre","maîtresse","f","📕👩‍🏫","Đây là quyển sách của cô giáo."],["C'est la niche","chien","m","🏠🐕","Đây là chuồng của con chó."],
+["C'est la queue","chat","m","🐈","Đây là cái đuôi của con mèo."],["C'est la cour","école","l","🏫","Đây là sân của trường học."],
+["C'est la porte","maison","f","🚪🏠","Đây là cửa của ngôi nhà."],["C'est le toit","maison","f",houseSVG('toit'),"Đây là mái của ngôi nhà."],
+["C'est la fenêtre","classe","f","🪟🏫","Đây là cửa sổ của lớp học."],["Ce sont les jouets","enfants","p","🧸🪀","Đây là đồ chơi của các bạn nhỏ."],
+["Ce sont les cahiers","élèves","p","📓📓","Đây là vở của các học sinh."],["C'est le nid","oiseau","l","🪺🐦","Đây là tổ của con chim."],
+["C'est la trompe","éléphant","l","🐘","Đây là cái vòi của con voi."],["Ce sont les plumes","oiseaux","p","🪶🐦","Đây là lông của những con chim."],
+["C'est la trousse","Lan","c","👝👧","Đây là hộp bút của Lan."],["C'est le vélo","Lucas","c","🚲👦","Đây là xe đạp của Lucas."],
+["C'est le ballon","Anne","v","⚽👧","Đây là quả bóng của Anne."],["C'est le chat","Emma","v","🐈👧","Đây là con mèo của Emma."],
+["C'est la maison","Inès","v","🏠👧","Đây là nhà của Inès."],["C'est le jardin","grand-mère","f","🌷👵","Đây là vườn của bà."],
+["C'est le sac","maman","c","👜👩","Đây là túi của mẹ."],["C'est la voiture","papa","c","🚗👨","Đây là ô tô của bố."],
+["C'est le lit","bébé","m","🛏️👶","Đây là giường của em bé."],["Ce sont les feuilles","arbre","l","🍃🌳","Đây là lá của cái cây."],
+["Ce sont les oreilles","lapin","m","🐇","Đây là tai của con thỏ."],["C'est la tête","lion","m","🦁","Đây là đầu của con sư tử."],
+["Ce sont les ballons","garçons","p","⚽⚽","Đây là bóng của các bạn trai."],["C'est la clé","porte","f","🔑🚪","Đây là chìa khóa của cửa."],
+["Il sort","classe","f","🏫➡️🚶","Bạn ấy đi ra khỏi lớp."],["Elle sort","parc","m","🌳➡️🚶‍♀️","Bạn ấy đi ra khỏi công viên."],
+["Nous sortons","école","l","🏫➡️","Chúng tớ ra khỏi trường."],["Ils sortent","toilettes","p","🚻➡️","Các bạn ấy ra khỏi nhà vệ sinh."],
+["Je descends","bus","m","🚌⬇️","Tớ xuống xe buýt."],["Le singe descend","arbre","l","🐒🌳","Con khỉ trèo xuống khỏi cây."],["Paul vient","Paris","c","🗼","Paul đến từ Paris."],
+["Je mange","pain","m","🥖","Tớ ăn bánh mì."],["Je bois","lait","m","🥛","Tớ uống sữa."],["Je bois","eau","l","💧","Tớ uống nước."],
+["Je mange","soupe","f","🍲","Tớ ăn súp."],["Je mange","salade","f","🥗","Tớ ăn rau trộn."],["Je mange","pommes","p","🍎🍎","Tớ ăn táo."],
+["Je mange","riz","m","🍚","Tớ ăn cơm."],["Je mange","glace","f","🍨","Tớ ăn kem."],["Je mange","bonbons","p","🍬🍬","Tớ ăn kẹo."]];
+function qDe([s,n,t,e,vi]){const opts=["du","de la","de l'","des","de","d'"];const full=`${s} ${deJoin(t,n)}.`;
+  return {instr:"Chọn du, de la, de l', des, de hay d'",visual:e,text:`${s} <span class="blank">___</span> ${n}.`,sub:vi,opts,ans:opts.indexOf(DE_T[t]),after:full,explain:`${DE_RULE[t]} → <b>${full}</b>`}}
+
+/* --- tính từ: vị trí trước / sau danh từ --- */
+function adjRule(a,i){
+  if(a==='marron'||a==='orange')return a+' không bao giờ đổi';
+  if(a==='beau')return 'beau đặc biệt: beau → belle → beaux → belles';
+  if(a==='blanc'&&i%2)return 'blanc đặc biệt: giống cái là blanche';
+  if(a==='violet'&&i%2)return 'violet đặc biệt: giống cái là violette';
+  if(a==='gris'&&i===2)return 'gris đã có s ở cuối nên số nhiều không thêm s';
+  if(['rouge','jaune','rose'].includes(a)&&i%2)return a+' đã có e ở cuối nên không thêm e';
+  return ['giống đực, số ít → giữ nguyên','giống cái (la) → thêm e','giống đực, số nhiều (les) → thêm s','giống cái, số nhiều (les) → thêm es'][i]}
+const BEFORE=['petit','grand','beau'];
+function qAdjNP({n,a}){const i=formIdx(n),f=ADJ[a],corr=f[i];
+  if(n.w.startsWith("l'")&&a==='beau')return qAdj({n,a});
+  const base=n.w.replace(/^(le |la |les |l')/,''),before=BEFORE.includes(a);
+  const art=n.p?(before?'les':'des'):(n.g==='f'?'une':'un');
+  const B='<span class="blank">___</span>';
+  const ph=before?`${art} ${B} ${base}`:`${art} ${base} ${B}`,phF=before?`${art} ${corr} ${base}`:`${art} ${base} ${corr}`;
+  let opts=[...new Set(f.slice(0,4))];if(opts.length<2)opts.push(f[0]+'e',f[0]+'s');opts=shuffle(opts);
+  return {instr:`Chọn tính từ đúng (${f[4]})`,visual:nvis(n),text:`${n.p?'Ce sont':"C'est"} ${ph}.`,opts,ans:opts.indexOf(corr),after:`${n.p?'Ce sont':"C'est"} ${phF}.`,
+   explain:`${before?'petit, grand, beau đứng <b>trước</b> danh từ':'Màu sắc đứng <b>sau</b> danh từ'}. ${adjRule(a,i)} → <b>${corr}</b>`}}
+
+/* --- vị trí --- */
+const BOXB='<svg viewBox="0 0 80 80"><polygon points="6,31 15,19 71,19 74,31" fill="#9A6634"/></svg>';
+const BOXF='<svg viewBox="0 0 80 80"><rect x="6" y="30" width="68" height="48" rx="3" fill="#D9A066"/><rect x="6" y="30" width="68" height="6" fill="#C68A4E"/><rect x="39" y="36" width="2" height="42" fill="#C68A4E"/></svg>';
+const TBL='<svg viewBox="0 0 80 80"><rect x="2" y="30" width="76" height="7" rx="2" fill="#C68A4E"/><rect x="6" y="37" width="6" height="41" fill="#8B5A2B"/><rect x="68" y="37" width="6" height="41" fill="#8B5A2B"/></svg>';
+const SPOS={
+ boite:{sur:[72,58,3.6,4],dans:[72,42,3.6,2],devant:[60,0,4.8,6],"derrière":[108,42,3,0],"à côté de":[134,10,3.8,4]},
+ table:{sur:[72,58,3.6,4],sous:[71,10,3.4,4],devant:[60,0,4.8,6],"à côté de":[134,10,3.8,4]},
+ arbre:{dans:[80,64,3,6],devant:[58,0,4.8,6],"derrière":[110,34,3,0],"à côté de":[138,10,3.8,4]},
+ maison:{sur:[80,88,3,6],devant:[58,0,4.8,6],"derrière":[112,40,3,0],"à côté de":[138,10,3.8,4]}};
+function scene(o,p,e){const pc=(x,y)=>`left:${(x/1.8).toFixed(1)}%;bottom:${(y/1.4).toFixed(1)}%`;const box=`${pc(50,10)};width:44.4%;height:57.1%`;
+  const [l,b,s,z]=SPOS[o][p];let h='';
+  if(o==='boite')h=`<span style="${box};z-index:1">${BOXB}</span><span style="${box};z-index:3">${BOXF}</span>`;
+  else if(o==='table')h=`<span style="${box};z-index:3">${TBL}</span>`;
+  else h=`<span class="sem" style="${pc(44,6)};z-index:3">${o==='arbre'?'🌳':'🏠'}</span>`;
+  return `<span class="scene">${h}<span style="${pc(l,b)};font-size:${s}em;z-index:${z}">${e}</span></span>`}
+const POSOBJ={boite:["la boîte",["sur","dans","devant","derrière","à côté de"]],table:["la table",["sur","sous","devant","à côté de"]],
+ arbre:["l'arbre",["dans","devant","derrière","à côté de"]],maison:["la maison",["sur","devant","derrière","à côté de"]]};
+const POSVI={sur:"ở trên",sous:"ở dưới",dans:"ở trong",devant:"ở đằng trước","derrière":"ở đằng sau","à côté de":"ở bên cạnh"};
+const POSAN=[["le chat","🐈"],["le chien","🐕"],["la souris","🐭"],["le lapin","🐇"],["le nounours","🧸"],["le ballon","⚽"],["la poupée","🪆"]];
+const POSSP={"arbre|dans":[["l'oiseau","🐦"],["le singe","🐒"]],"maison|sur":[["l'oiseau","🐦"],["le chat","🐈"]]};
+const POS_BANK=[];{let c=0;for(const [o,[,ps]] of Object.entries(POSOBJ))for(const p of ps){const an=POSSP[o+'|'+p]||POSAN;for(let j=0;j<2;j++)POS_BANK.push({o,p,a:an[(c*2+j)%an.length]});c++}}
+function qPos(x,type){const [ofr,ps]=POSOBJ[x.o],[afr,ae]=x.a,full=`${cap(afr)} est ${x.p} ${ofr}.`,pr=/^la /.test(afr)?'Elle':'Il';
+  if(type===1){const all=shuffle([x.p,...sample(ps.filter(p=>p!==x.p),2)]);
+    return {instr:"Nghe câu, chọn đúng hình 👂",say:full,text:full,pics:1,opts:all.map(p=>scene(x.o,p,ae)),ans:all.indexOf(x.p),explain:`<b>${full}</b> (${POSVI[x.p]})`}}
+  if(type===2){const all=shuffle([x.p,...sample(ps.filter(p=>p!==x.p),2)]);
+    return {instr:"Nhìn hình, trả lời câu hỏi",visual:scene(x.o,x.p,ae),text:`Où est ${afr} ?`,say:`Où est ${afr} ?`,opts:all.map(p=>`${pr} est ${p} ${ofr}.`),ans:all.indexOf(x.p),
+      after:`${pr} est ${x.p} ${ofr}.`,explain:`${pr} est <b>${x.p}</b> ${ofr}. (${POSVI[x.p]})`}}
+  const all=shuffle([x.p,...sample(["sur","sous","dans","devant","derrière","à côté de"].filter(p=>p!==x.p),3)]);
+  return {instr:"Nhìn hình, chọn từ chỉ vị trí",visual:scene(x.o,x.p,ae),text:`${cap(afr)} est <span class="blank">___</span> ${ofr}.`,opts:all,ans:all.indexOf(x.p),after:full,explain:`<b>${x.p}</b> = ${POSVI[x.p]}`}}
+
+/* --- ngày trong tuần --- */
+function qDay(k,type){const J=JOURS,c=J[k],n=J[(k+1)%7],p=J[(k+6)%7];const o3=a=>shuffle([a,...sample(J.filter(x=>x!==a),2)]);
+  if(type===0){const o=o3(n);return {instr:"Ngày tiếp theo là gì?",visual:`${c.h}<span>➡️</span><span class="cal"><i>?</i></span>`,text:`Après ${c.fr}, c'est <span class="blank">___</span>.`,sub:`Sau ${c.vi} là…`,
+    opts:o.map(x=>x.fr),ans:o.indexOf(n),after:`Après ${c.fr}, c'est ${n.fr}.`,explain:`Après ${c.fr}, c'est <b>${n.fr}</b> (${n.vi}).`}}
+  if(type===1){const o=o3(p);return {instr:"Ngày hôm trước là gì?",visual:`<span class="cal"><i>?</i></span><span>⬅️</span>${c.h}`,text:`Avant ${c.fr}, c'est <span class="blank">___</span>.`,sub:`Trước ${c.vi} là…`,
+    opts:o.map(x=>x.fr),ans:o.indexOf(p),after:`Avant ${c.fr}, c'est ${p.fr}.`,explain:`Avant ${c.fr}, c'est <b>${p.fr}</b> (${p.vi}).`}}
+  const o=o3(c);return {instr:"Điền ngày còn thiếu",visual:`${p.h}${c.h.replace(/<i>.*<\/i>/,'<i>?</i>')}${n.h}`,text:`${p.fr}, <span class="blank">___</span>, ${n.fr}`,
+    opts:o.map(x=>x.fr),ans:o.indexOf(c),after:`${p.fr}, ${c.fr}, ${n.fr}`,explain:`${p.fr}, <b>${c.fr}</b> (${c.vi}), ${n.fr}`}}
+
+/* --- phát âm --- */
+const PAIRS=[[["sur","ở trên"],["sous","ở dưới"]],[["deux","số hai"],["des","những"]],[["le","mạo từ số ít"],["les","mạo từ số nhiều"]],[["petit","nhỏ (giống đực)"],["petite","nhỏ (giống cái)"]],
+ [["grand","to (giống đực)"],["grande","to (giống cái)"]],[["vert","xanh (giống đực)"],["verte","xanh (giống cái)"]],[["il","bạn ấy (trai)"],["elle","bạn ấy (gái)"]],[["douze","số 12"],["deux","số 2"]],
+ [["seize","số 16"],["six","số 6"]],[["treize","số 13"],["trois","số 3"]],[["beau","đẹp (giống đực)"],["belle","đẹp (giống cái)"]],[["pain","bánh mì"],["pont","cây cầu"]],
+ [["vent","gió"],["vingt","số 20"]],[["roue","bánh xe"],["rue","đường phố"]],[["lit","cái giường"],["lait","sữa"]],[["mur","bức tường"],["mer","biển"]],[["tu","bạn"],["tout","tất cả"]],[["dessus","phía trên"],["dessous","phía dưới"]]];
+function qPair(pr,w){const [t,tv]=pr[w],[o]=pr[1-w];const third=pick(PAIRS.filter(x=>x!==pr))[Math.floor(R()*2)][0];const opts=shuffle([t,o,third]);
+  return {instr:"Nghe và chọn từ bé nghe được 👂",say:t,text:"Bé nghe thấy từ nào?",opts,ans:opts.indexOf(t),explain:`<b>${t}</b> (${tv}). Chú ý: <b>${t}</b> khác <b>${o}</b>.`}}
+const SILENT=[["petit","t"],["grand","d"],["vert","t"],["trois","s"],["les chats","s"],["ils dansent","ent"],["elles volent","ent"],["le nez","z"],["le pied","d"],
+ ["blanc","c"],["gris","s"],["deux","x"],["les yeux","x"],["le bras","s"],["tu sautes","s"],["le riz","z"]];
+function qSilent([w,s]){const letters=[...new Set(w.replace(/[ ']/g,'').split(''))].filter(c=>!s.includes(c));const opts=shuffle([s,...sample(letters,2)]);
+  return {instr:"Âm câm: chữ cái cuối nào KHÔNG đọc?",say:w,text:w,sub:"Nghe kỹ rồi chọn chữ cái không được đọc",opts,ans:opts.indexOf(s),explain:`<b>${w}</b>: chữ <b>${s}</b> ở cuối không đọc.`}}
+const SOUNDS=[
+ {l:"ou",gr:["ou"],w:["bouche","rouge","souris","loup","jour","cour","genou","douze","poule","nounours"]},
+ {l:"on",gr:["on","om"],w:["pont","ballon","cochon","bonbon","maison","crayon","onze","lion","garçon","poisson"]},
+ {l:"an / en",gr:["an","en","am","em"],w:["maman","blanc","grand","orange","éléphant","jambe","dent","vent","enfant","dimanche"]},
+ {l:"in",gr:["in","ain","ein","im","ien"],w:["lapin","jardin","main","pain","sapin","train","cinq","vingt","dauphin","chien"]},
+ {l:"oi",gr:["oi"],w:["trois","noir","oiseau","moi","voiture","poire","étoile","roi"]},
+ {l:"ch",gr:["ch"],w:["chat","chien","cheval","chaise","vache","cochon","cheminée","dimanche","cheveux","bouche"]},
+ {l:"é",gr:["é","ez","ed","er","et"],w:["bébé","vélo","école","nez","pied","café","clé","éléphant"]},
+ {l:"o",gr:["o","au","eau","ô"],w:["vélo","gâteau","bateau","chapeau","moto","jaune","rose","stylo","piano","oiseau"]}];
+function qSound(g,t){const negs=[...new Set(SOUNDS.filter(x=>x!==g).flatMap(x=>x.w))].filter(w=>!g.gr.some(gr=>w.includes(gr)));const opts=shuffle([t,...sample(negs,2)]);
+  return {instr:`Từ nào có âm “${g.l}”?`,say:opts.join('. '),text:`Âm <b>${g.l}</b>`,sub:`viết là: ${g.gr.join(', ')} · ví dụ: ${g.w.filter(w=>w!==t)[0]}`,opts,ans:opts.indexOf(t),after:t,explain:`<b>${t}</b> có âm ${g.l}.`}}
+
+/* --- nối từ --- */
+function chunk(a,n=5){const out=[];for(let i=0;i<a.length;i+=n)out.push(a.slice(i,i+n));if(out.length>1&&out[out.length-1].length<3){const l=out.pop();out[out.length-1].push(...l)}return out}
+const MATCHES={
+ vocab:['Từ ↔ hình','🖼️',()=>chunk(sample([...ANIMALS,...SCHOOL,...ROOM,...VILLAGE],25).map(x=>[x.fr,vis(x)]))],
+ maison:['Ngôi nhà','🏡',()=>chunk(shuffle(MAISON).map(x=>[x.fr,vis(x)]))],
+ corps:['Cơ thể','🧍',()=>chunk(shuffle(CORPS).map(x=>[x.fr,vis(x)]))],
+ jours:['Ngày trong tuần','📅',()=>chunk(shuffle(JOURS).map(x=>[x.fr,x.vi]),7)],
+ colors:['Màu sắc','🎨',()=>chunk(shuffle(COLORS).slice(0,10).map(x=>[x.fr,vis(x)]))],
+ nums:['Số đếm','🔢',()=>chunk(sample(NUMBERS,20).map(x=>[x.fr,`<span class="num">${x.n}</span>`]))],
+ conj:['Chia động từ','🕺',()=>shuffle(Object.entries(CONJV)).slice(0,5).map(([inf,v])=>[["je",v.f[0]],["tu",v.f[1]],["nous",v.f[3]],["vous",v.f[4]],["ils",v.f[5]]].map(([p,f])=>[p,f]))],
+ adj:['Giống đực ↔ giống cái','🎀',()=>chunk(shuffle([["petit","petite"],["grand","grande"],["beau","belle"],["vert","verte"],["blanc","blanche"],["noir","noire"],["violet","violette"],["gris","grise"],["bleu","bleue"],["rouge","rouge"]].filter(x=>x[0]!==x[1])))],
+ pos:['Vị trí ↔ hình','📦',()=>[shuffle(["sur","dans","devant","derrière","à côté de"]).map(p=>[p,scene('boite',p,'🐈')]),shuffle(["sur","sous","devant","à côté de"]).map(p=>[p,scene('table',p,'🐕')])]],
+ dude:['de / à + le, la, l\', les','🔗',()=>[shuffle([["de + le","du"],["de + la","de la"],["de + l'","de l'"],["de + les","des"]]),shuffle([["à + le","au"],["à + la","à la"],["à + l'","à l'"],["à + les","aux"]])]]};
+function runMatch(key){const [title,,get]=MATCHES[key];const rounds=get().slice(0,5);let r=0,first=0,total=0;
+  const show=()=>{const pairs=rounds[r];const right=shuffle(pairs.map((_,i)=>i));let sel=null,done=0;const miss=new Set();
+    view(`<div class="qhead"><button class="back" data-go="match">✕</button><div class="prog"><span style="width:${r/rounds.length*100}%"></span></div><b>${r+1}/${rounds.length}</b></div>
+    <div class="card qcard"><p class="instr">${title} · Bấm một ô bên trái, rồi bấm ô hợp với nó bên phải</p>
+    <div class="mgrid"><div class="mcol">${pairs.map((p,i)=>`<button class="mb ml" data-i="${i}">${p[0]}</button>`).join('')}</div>
+    <div class="mcol">${right.map(i=>`<button class="mb mr" data-i="${i}">${pairs[i][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div></div>`);
+    const L=[...document.querySelectorAll('.ml')],RR=[...document.querySelectorAll('.mr')];
+    const flash=x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)};
+    L.forEach(b=>b.onclick=()=>{if(b.disabled)return;L.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i;const t=pairs[sel][0];if(!/[<+]/.test(t))say(t)});
+    RR.forEach(b=>b.onclick=()=>{if(b.disabled)return;if(sel===null){flash(b);return}const i=+b.dataset.i,lb=L[sel];
+      if(i===sel){[lb,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});if(!miss.has(i)){first++;addStar()}total++;ding();sel=null;done++;
+        if(done===pairs.length){$('#fb').innerHTML='<p class="good">Bravo ! ⭐</p>';setTimeout(()=>{r++;r<rounds.length?show():end()},900)}}
+      else{miss.add(sel);buzz();flash(lb);flash(b)}})};
+  const end=()=>{saveBest('match_'+key,first,total);confetti();
+    view(`<div class="card end"><div class="big">🔀</div><h2>Bé nối đúng ngay lần đầu ${first} / ${total} cặp!</h2><p class="note">Chơi lại thì các cặp sẽ được xáo trộn khác.</p>
+    <div class="row"><button class="btn" id="again">🔁 Chơi lại</button><button class="btn ghost" data-go="match">← Chọn bài khác</button></div></div>`);$('#again').onclick=()=>runMatch(key)};
+  show()}
+
+/* --- điền từ (gõ chữ) --- */
+const toInput=q=>({instr:'Viết từ còn thiếu ✍️',visual:q.visual,text:q.text,sub:q.sub,input:true,answer:q.opts[q.ans],after:q.after,explain:q.explain});
+const INPUT_UI=`<div class="inrow"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Viết vào đây" aria-label="Câu trả lời"><button class="btn" id="chk">Kiểm tra</button></div>
+<div class="acc">${['é','è','ê','à','â','ç','ô','î',"'"].map(c=>`<button class="lt" data-c="${c}">${c}</button>`).join('')}</div><button class="btn ghost" id="hint">💡 Gợi ý</button>`;
+function wireInput(q,good,next){const inp=$('#ans');let hint=0,done=false;try{inp.focus({preventScroll:true})}catch(e){}
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.c;inp.focus()});
+  const nrm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/\s*'\s*/g,"'").trim(),bare=s=>nrm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const check=()=>{if(done||!inp.value.trim())return;done=true;inp.disabled=true;const v=inp.value,exact=nrm(v)===nrm(q.answer);
+    if(exact||bare(v)===bare(q.answer)){good();addStar();ding();inp.classList.add('ok');
+      $('#fb').innerHTML=`<p class="good">${pick(['Très bien ! 🎉','Bravo ! ⭐','Super ! 🌟'])}</p>${exact?'':`<p class="why">Đúng rồi, nhớ viết dấu nhé: <b>${q.answer}</b></p>`}`;
+      if(q.after)say(q.after);setTimeout(next,exact?1800:2800)}
+    else{inp.classList.add('no');buzz();$('#fb').innerHTML=`<p class="why">Đáp án đúng: <b>${q.answer}</b><br>${q.explain||''}</p><button class="btn" id="nx">Câu tiếp →</button>`;$('#nx').onclick=next;if(q.after)setTimeout(()=>say(q.after),300)}};
+  $('#chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  $('#hint').onclick=()=>{hint=Math.min(hint+1,q.answer.length);inp.placeholder=q.answer.slice(0,hint)+'…'}}
+
+/* --- thêm vào các phần cũ --- */
+QA.push(...[
+ ["day","Quel jour sommes-nous ?","Hôm nay là thứ mấy?","Aujourd'hui, c'est lundi.","Hôm nay là thứ Hai.",JOURS[0].h],
+ ["day","Quel jour est après samedi ?","Sau thứ Bảy là thứ mấy?","C'est dimanche.","Là Chủ nhật.",JOURS[6].h],
+ ["body","Qu'est-ce que c'est ?","Đây là cái gì?","C'est le nez.","Đây là cái mũi.",bodySVG('nez')],
+ ["body","Combien de mains as-tu ?","Con có mấy bàn tay?","J'ai deux mains.","Con có hai bàn tay.","🙌"],
+ ["house","De quelle couleur est le toit ?","Mái nhà màu gì?","Il est rouge.","Nó màu đỏ.",houseSVG('toit')],
+ ["pos","Où est le chat ?","Con mèo ở đâu?","Il est derrière la boîte.","Nó ở đằng sau cái hộp.",scene('boite','derrière','🐈')],
+ ["play","À quoi tu joues ?","Con chơi trò gì?","Je joue aux cartes.","Con chơi bài.","🃏"],
+ ["whose","C'est le cartable de qui ?","Đây là cặp của ai?","C'est le cartable du garçon.","Đây là cặp của bạn trai.","🎒👦"]].map(([t,q,vi,a,av,e])=>({t,q,vi,a,av,e})));
+READS.push(
+ {t:"Ma maison",e:"🏠🌷🐈",s:[["Voici ma maison.","Đây là nhà của tớ."],["Le toit est rouge et le mur est blanc.","Mái nhà màu đỏ và bức tường màu trắng."],["Sur le toit, il y a une cheminée.","Trên mái nhà có một ống khói."],
+  ["Devant la maison, il y a un beau jardin.","Trước nhà có một khu vườn đẹp."],["Mon chat dort derrière la porte.","Con mèo của tớ ngủ sau cánh cửa."]],
+  q:[["De quelle couleur est le toit ?",["rouge","bleu","vert"]],["Qu'est-ce qu'il y a sur le toit ?",["une cheminée","un chat","un jardin"]],["Où est le jardin ?",["devant la maison","derrière la maison","sur le toit"]],["Où dort le chat ?",["derrière la porte","sous la table","dans le jardin"]]]},
+ {t:"La semaine de Léa",e:"👧📅💃",s:[["Lundi, Léa va à l'école.","Thứ Hai, Léa đi học."],["Mercredi, elle danse avec ses amies.","Thứ Tư, bạn ấy nhảy múa với các bạn."],["Samedi, elle va au parc avec papa.","Thứ Bảy, bạn ấy đi công viên với bố."],
+  ["Dimanche, elle joue aux cartes avec grand-mère.","Chủ nhật, bạn ấy chơi bài với bà."]],
+  q:[["Quand est-ce que Léa danse ?",["mercredi","lundi","dimanche"]],["Où va Léa samedi ?",["au parc","à l'école","à la piscine"]],["Avec qui joue-t-elle aux cartes ?",["avec grand-mère","avec papa","avec Lucas"]],["Qu'est-ce que Léa fait lundi ?",["Elle va à l'école.","Elle danse.","Elle joue aux cartes."]]]});
+READ_BANK.push(...READS.slice(-2).flatMap(r=>r.q.map(q=>({r,q}))));
+SPELL.push(...MAISON.filter(x=>["toit","mur","cour","porte","jardin"].includes(x.w)),...CORPS.filter(x=>["nez","main","pied","bras","cou","tête"].includes(x.w)),...JOURS.filter(x=>["lundi","mardi","jeudi","samedi"].includes(x.w)));
+SENTS.push("Le chat est sous la table.","La souris est derrière la boîte.","Le chien est devant la maison.","Le nounours est à côté de la boîte.","Nous dansons dans la cour.","Vous fermez la porte.",
+ "Les oiseaux volent dans le ciel.","Ils sautent dans l'eau.","Je joue aux cartes.","Il va aux toilettes.","C'est le cartable du garçon.","Je mange de la soupe.","Aujourd'hui, c'est lundi.","Le toit est rouge.","J'ai deux mains.","La fleur est belle.");
+SPEAK.push(["Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.","Thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật.","📅"],
+ ...Object.entries(CONJV).map(([inf,v])=>[`Je ${v.f[0]}, tu ${v.f[1]}, il ${v.f[2]}, nous ${v.f[3]}, vous ${v.f[4]}, ils ${v.f[5]}.`,`Chia động từ ${inf} (${v.vi})`,v.e]),
+ ["Le chat est sur la boîte.","Con mèo ở trên cái hộp.","📦🐈"],["Le chien est sous la table.","Con chó ở dưới gầm bàn.","🐕"],["La souris est derrière la porte.","Con chuột ở sau cánh cửa.","🐭🚪"],
+ ["J'ai une tête, deux yeux, un nez et une bouche.","Con có một cái đầu, hai mắt, một cái mũi và một cái miệng.","🙂"],["Voici ma maison. Le toit est rouge.","Đây là nhà của con. Mái nhà màu đỏ.","🏠"],
+ ["C'est le livre de la maîtresse.","Đây là sách của cô giáo.","📕"],["Je bois de l'eau.","Con uống nước.","💧"],["Je joue au ballon.","Con chơi bóng.","⚽"],["Nous jouons aux billes.","Chúng con chơi bi.","🔵"],
+ ["La fleur est belle.","Bông hoa đẹp.","🌸"],["Les papillons sont beaux.","Những con bướm đẹp.","🦋"]);
+
 /* banks of question-makers: each entry is a function so options reshuffle every time */
 const BANK={
 colors:vocabBank(COLORS),animals:vocabBank(ANIMALS),school:vocabBank(SCHOOL),room:vocabBank(ROOM),village:vocabBank(VILLAGE),
 numbers:[...NUMBERS.map(()=>qNum),...Array.from({length:12},()=>qCount)],
 aller:ALLER_BANK.map(it=>()=>qAller(it)),
 verbs:[...VS.map(it=>()=>qVerb(it)),...VERBS.map(v=>()=>qVerbMean(v))],
-adj:ADJ_BANK.filter(x=>!x.n.w.includes(' et ')).map(it=>()=>qAdj(it)),
-allera:ALLERA_BANK.map(it=>()=>qAllerA(it)),
+adj:ADJ_BANK.map((it,i)=>()=>(i%2?qAdjNP(it):qAdj(it))),
+allera:[...ALLERA_BANK,...AUX_BANK].map(it=>()=>qAllerA(it)),
 ilya:ILYA_BANK.map((it,i)=>()=>qIlya(it,i%3)),
 cest:CEST.map(it=>()=>qCest(it)),
 pron:PRON_BANK.map(it=>()=>qPron(it)),
 qa:QA.map(it=>()=>qQA(it)),
-readall:READ_BANK.map(it=>()=>qRead(it,true))
+readall:READ_BANK.map(it=>()=>qRead(it,true)),
+maison:vocabBank(MAISON),corps:vocabBank(CORPS),
+jours:[...vocabBank(JOURS),...JOURS.flatMap((_,k)=>[0,1,2].map(t=>()=>qDay(k,t)))],
+conj:CONJ_BANK.map((x,i)=>()=>qConj(x,i%2)),
+dude:DE_BANK.map(x=>()=>qDe(x)),
+pos:POS_BANK.map((x,i)=>()=>qPos(x,i%3)),
+phon:[...PAIRS.flatMap(p=>[0,1].map(w=>()=>qPair(p,w))),...SILENT.map(x=>()=>qSilent(x)),...SOUNDS.flatMap(g=>g.w.slice(0,4).map(t=>()=>qSound(g,t)))],
+fill_conj:CONJ_BANK.map(x=>()=>toInput(qConj(x,0))),
+fill_de:DE_BANK.map(x=>()=>toInput(qDe(x))),
+fill_a:[...ALLERA_BANK.filter((_,i)=>i%2),...AUX_BANK].map(x=>()=>toInput(qAllerA(x))),
+fill_adj:ADJ_BANK.filter((_,i)=>i%2).map(x=>()=>toInput(qAdj(x))),
+fill_pos:POS_BANK.map(x=>()=>toInput(qPos(x,0))),
+fill_day:JOURS.flatMap((_,k)=>[0,1,2].map(t=>()=>toInput(qDay(k,t))))
 };
-const TITLES={colors:'Màu sắc',animals:'Con vật',school:'Đồ dùng học tập',room:'Đồ vật trong phòng',village:'Làng quê',numbers:'Số đếm 1 – 20',aller:'Động từ Aller',verbs:'Động từ hành động',adj:'Tính từ',allera:'Aller à',ilya:'Dans … il y a …',cest:"C'est – Ce sont",pron:'Il est – Ils sont',qa:'Trả lời câu hỏi',readall:'Đọc hiểu tổng hợp'};
+BANK.fill=['fill_conj','fill_de','fill_a','fill_adj','fill_pos','fill_day'].flatMap(k=>BANK[k]);
+const TITLES={colors:'Màu sắc',animals:'Con vật',school:'Đồ dùng học tập',room:'Đồ vật trong phòng',village:'Làng quê',numbers:'Số đếm 1 – 20',aller:'Động từ Aller',verbs:'Động từ hành động',adj:'Tính từ',allera:'au, à la, à l\', aux',maison:'Ngôi nhà',jours:'Các ngày trong tuần',corps:'Bộ phận cơ thể',conj:'Chia động từ',dude:'de, du, de la, des',pos:'Vị trí',phon:'Phát âm',fill:'Điền từ',fill_conj:'Điền: chia động từ',fill_de:'Điền: du, de la, des',fill_a:'Điền: au, à la, aux',fill_adj:'Điền: tính từ',fill_pos:'Điền: vị trí',fill_day:'Điền: ngày trong tuần',ilya:'Dans … il y a …',cest:"C'est – Ce sont",pron:'Il est – Ils sont',qa:'Trả lời câu hỏi',readall:'Đọc hiểu tổng hợp'};
 const build=(key,n)=>shuffle(BANK[key]).slice(0,n||BANK[key].length).map(f=>f());
 const prBtns=key=>`<div class="row"><button class="btn" data-p="${key}" data-n="10">🎮 Luyện 10 câu</button><button class="btn ghost" data-p="${key}" data-n="0">📝 Làm hết ${BANK[key].length} câu</button></div>
   <p class="note">Mỗi lần làm, thứ tự câu hỏi và đáp án đều được xáo lại.</p>`;
@@ -552,14 +860,16 @@ function examSet(k){
    ...part(PRON_BANK,k,1,20).map(qPron),
    ...part(QA,k,4,21).map(qQA),
    ...part(READ_BANK,k,2,22).map(x=>qRead(x,true)),
-   ...part(VERBS,k,1,23).map(qVerbMean),...part(VILLAGE,k,1,24).map((it)=>qListenPick(VILLAGE,it))];
+   ...part(VERBS,k,1,23).map(qVerbMean),...part(VILLAGE,k,1,24).map((it)=>qListenPick(VILLAGE,it)),
+   ...part(MAISON,k,1,31).map(it=>qSeeWord(MAISON,it)),...part(CORPS,k,1,32).map(it=>qListenPick(CORPS,it)),qDay(Math.floor(R()*7),Math.floor(R()*3)),
+   ...part(CONJ_BANK,k,2,33).map((x,j)=>qConj(x,j)),...part(DE_BANK,k,1,34).map(qDe),...part(POS_BANK,k,2,35).map((x,j)=>qPos(x,j?1:0)),pick(BANK.phon)(),qAllerA(pick(AUX_BANK))];
   R=old;return shuffle(qs);
 }
 
 /* ---------- screens ---------- */
 const app=$('#app');
 function header(){const d=Math.ceil((new Date(2026,10,11)-new Date(new Date().toDateString()))/864e5);
-  return `<div class="top"><span class="flag"><i></i><i></i><i></i></span><h1>Bé Ôn Tiếng Pháp<small>Giữa học kỳ I · Lớp 1 (CP)</small></h1><button class="back" data-go="voice" aria-label="Cài đặt giọng đọc">🔊 Giọng đọc</button><span class="stars" id="stars">⭐ ${store.stars}</span></div>
+  return `<div class="top"><span class="flag"><i></i><i></i><i></i></span><h1>Bé Ôn Tiếng Pháp<small>Ôn tập học kỳ I · Lớp 1 (CP)</small></h1><button class="back" data-go="voice" aria-label="Cài đặt giọng đọc">🔊 Giọng đọc</button><span class="stars" id="stars">⭐ ${store.stars}</span></div>
   ${d>0?`<div class="count">⏰ Còn <b>${d} ngày</b> nữa là thi (11 – 12/11). Mỗi ngày ôn một chút nhé!</div>`:d>-2?`<div class="count">🍀 Hôm nay thi rồi! Bé bình tĩnh, cố lên nhé!</div>`:''}`}
 function view(h){app.innerHTML=header()+h;window.scrollTo(0,0)}
 const bar=(t,back='home')=>`<div class="bar"><button class="back" data-go="${back}">← Quay lại</button><h2>${t}</h2></div>`;
@@ -572,17 +882,19 @@ function home(){view(`
 <section class="group"><h2>📚 Từ vựng <span>mục 7 · vở đỏ</span></h2><div class="tiles">
 ${tile('colors','🎨','Màu sắc','les couleurs','c1')}${tile('animals','🐸','Con vật','les animaux','c4')}
 ${tile('numbers','🔢','Số đếm 1 – 20','les nombres','c3')}${tile('school','🎒','Đồ dùng học tập','la trousse, le cahier…','c2')}
-${tile('room','🛏️','Đồ vật trong phòng','la chambre, le lit…','c1')}${tile('village','🏘️','Làng quê','le village, le pont…','c4')}</div></section>
+${tile('room','🛏️','Đồ vật trong phòng','la chambre, le lit…','c1')}${tile('village','🏘️','Làng quê','le village, le pont…','c4')}
+${tile('maison','🏡','Ngôi nhà','le toit, la cheminée…','c2')}${tile('jours','📅','Các ngày trong tuần','lundi, mardi…','c3')}${tile('corps','🧍','Bộ phận cơ thể','la tête, le nez…','c1')}</div></section>
 <section class="group"><h2>🧩 Ngữ pháp <span>mỗi phần trên 30 câu</span></h2><div class="tiles">
-${tile('aller','🚶','Động từ Aller','je vais, tu vas… · mục 1','c1')}${tile('verbs','🚪','Động từ hành động','ouvre, ferme, monte… · mục 1','c2')}
-${tile('adj','🐊','Tính từ: giống & số','petit → petite → petits · mục 2','c4')}${tile('allera','🗺️','Aller à','au, à la, à l\' · mục 4','c3')}
+${tile('conj','🕺','Chia động từ','aller, fermer, monter, sauter, danser, voler','c3')}${tile('aller','🚶','Động từ Aller','je vais, tu vas… · mục 1','c1')}${tile('verbs','🚪','Động từ hành động','ouvre, ferme, monte… · mục 1','c2')}
+${tile('adj','🐊','Tính từ: giống & số','petit → petite → petits · mục 2','c4')}${tile('allera','🗺️','au, à la, à l\', aux','je vais au parc, je joue aux cartes','c3')}${tile('dude','🔗','de, du, de la, des','le cartable du garçon','c1')}${tile('pos','📦','Vị trí','sur, sous, devant, derrière…','c2')}
 ${tile('ilya','👝','Dans … il y a …','dans la trousse, il y a…','c4')}${tile('cest','👉','C\'est – Ce sont','mục 5','c1')}${tile('pron','👦','Il est – Ils sont','mục 6','c2')}</div></section>
+<section class="group"><h2>🎯 Luyện tập thêm</h2><div class="tiles">${tile('phon','👂','Phát âm','nghe chọn từ, âm câm, tìm âm','c4')}${tile('match','🔀','Nối từ','nối từ với hình, với nghĩa','c1')}${tile('fill','✏️','Điền từ còn thiếu','bé tự viết từ vào chỗ trống','c3')}</div></section>
 <section class="group"><h2>💬 Hỏi – đáp, Nói, Viết, Đọc</h2><div class="tiles">
 ${tile('qa','❓','Trả lời câu hỏi','Comment…? Où…? Qui…? · mục 3','c3')}${tile('speak','🎤','Luyện nói','nghe rồi nói theo','c4')}
 ${tile('spell','✍️','Viết từ','ghép chữ cái','c1')}${tile('build','🧱','Xếp câu','ghép từ thành câu','c2')}
-${tile('read','📖','Luyện đọc','8 bài đọc ngắn · mục 8','c3')}</div></section>
-<section class="group"><h2>🏆 Thi thử <span>5 bộ đề · 30 câu trộn tất cả các phần</span></h2><div class="tiles exams">
-${Array.from({length:EXAM_N},(_,k)=>`<button class="tile big" data-go="exam${k+1}"><span class="ic">📝</span><span style="display:flex;flex-direction:column;gap:2px"><b>Đề ${k+1}</b><em>30 câu</em>${best('exam'+(k+1))}</span></button>`).join('')}
+${tile('read','📖','Luyện đọc',READS.length+' bài đọc ngắn · mục 8','c3')}</div></section>
+<section class="group"><h2>🏆 Thi thử <span>5 bộ đề · 40 câu trộn tất cả các phần</span></h2><div class="tiles exams">
+${Array.from({length:EXAM_N},(_,k)=>`<button class="tile big" data-go="exam${k+1}"><span class="ic">📝</span><span style="display:flex;flex-direction:column;gap:2px"><b>Đề ${k+1}</b><em>40 câu</em>${best('exam'+(k+1))}</span></button>`).join('')}
 </div></section>
 <p class="note">Mẹo cho bố mẹ: bấm 🔊 để nghe phát âm. Mỗi ngày bé chơi 2–3 phần, cuối buổi làm một đề thi thử. Thứ tự câu trong đề đổi sau mỗi lần làm.</p>`)}
 
@@ -608,11 +920,13 @@ adj:()=>view(bar('Tính từ: giống & số')+`<div class="card"><h3>Ghi nhớ<
    <div class="rule"><b>les (giống đực) → thêm s</b><span>Les crocodiles sont vert<mark>s</mark>.</span></div>
    <div class="rule"><b>les (giống cái) → thêm es</b><span>Les grenouilles sont vert<mark>es</mark>.</span></div></div>
   <p class="note">Chú ý: từ đã có <b>e</b> ở cuối (rouge, jaune, rose) thì không thêm e nữa. Từ đặc biệt: blanc → <b>blanche</b>, violet → <b>violette</b>, gris số nhiều vẫn là <b>gris</b>; <b>orange</b> và <b>marron</b> không bao giờ đổi. Một con dùng <b>est</b>, nhiều con dùng <b>sont</b>.</p>
-  ${exl(["Le crocodile est vert.","La grenouille est verte.","Les crocodiles sont verts.","Les grenouilles sont vertes."])}<h3>Tính từ màu sắc</h3><div class="rules">${["rouge","bleu","vert","jaune","noir","blanc","gris","rose","violet","orange","marron"].map(a=>`<button class="rule" data-s="${sid(ADJ[a].slice(0,4).join(", "))}"><b>${ADJ[a][4]}</b><span>${ADJ[a].slice(0,4).join(" · ")}</span></button>`).join("")}</div><p class="note">Thứ tự: le · la · les (đực) · les (cái)</p>${prBtns('adj')}</div>`),
-allera:()=>view(bar('Aller à: đi đến đâu?')+`<div class="card"><h3>Ghi nhớ</h3>
+  ${exl(["Le crocodile est vert.","La grenouille est verte.","Les crocodiles sont verts.","Les grenouilles sont vertes."])}<h3>Tính từ màu sắc</h3><div class="rules">${["rouge","bleu","vert","jaune","noir","blanc","gris","rose","violet","orange","marron"].map(a=>`<button class="rule" data-s="${sid(ADJ[a].slice(0,4).join(", "))}"><b>${ADJ[a][4]}</b><span>${ADJ[a].slice(0,4).join(" · ")}</span></button>`).join("")}</div><p class="note">Thứ tự: le · la · les (đực) · les (cái)</p><h3>beau, petit, grand</h3><div class="rules">${['beau','petit','grand'].map(a=>`<button class="rule" data-s="${sid(ADJ[a].slice(0,4).join(', '))}"><b>${ADJ[a][4]}</b><span>${ADJ[a].slice(0,4).join(' · ')}</span></button>`).join('')}</div><p class="note">Vị trí: <b>petit, grand, beau</b> đứng <b>trước</b> danh từ: une <b>petite</b> maison, un <b>beau</b> jardin. Màu sắc đứng <b>sau</b> danh từ: un chat <b>noir</b>, une robe <b>rose</b>.</p>${exl(['un beau jardin','une belle fleur','les beaux papillons','les belles robes','une petite maison','un chat noir'])}${prBtns('adj')}</div>`),
+allera:()=>view(bar('au, à la, à l\', aux')+`<div class="card"><h3>Ghi nhớ</h3>
   <div class="rules"><div class="rule"><b>à + le = <span class="say">au</span></b><span>le parc → au parc</span></div><div class="rule"><b>à + la = <span class="say">à la</span></b><span>la maison → à la maison</span></div>
-  <div class="rule"><b>à + l' = <span class="say">à l'</span></b><span>l'école → à l'école</span></div><div class="rule"><b>à + tên thành phố</b><span>Paris → à Paris</span></div></div>
+  <div class="rule"><b>à + l' = <span class="say">à l'</span></b><span>l'école → à l'école</span></div><div class="rule"><b>à + tên thành phố</b><span>Paris → à Paris</span></div><div class="rule"><b>à + les = <span class="say">aux</span></b><span>les toilettes → aux toilettes · les cartes → aux cartes</span></div></div>
   <div class="fc">${PLACES.map(p=>`<button class="f" data-s="${sid('Je vais '+goTo(p))}"><span class="emo">${p.e}</span><span class="fr">${goTo(p)}</span><span class="vi">${p.vi}</span></button>`).join('')}</div>
+  <h3>Số nhiều: aux</h3><div class="fc">${PLACES_P.map(p=>`<button class="f" data-s="${sid('Je vais '+goTo(p))}"><span class="emo">${p.e}</span><span class="fr">${goTo(p)}</span><span class="vi">${p.vi}</span></button>`).join('')}</div>
+  <h3>Jouer à: chơi trò gì?</h3><p class="note">Je joue <b>au</b> ballon, <b>à la</b> poupée, <b>à l'</b>ordinateur, <b>aux</b> cartes.</p><div class="fc">${GAMES.map(p=>`<button class="f" data-s="${sid('Je joue '+goTo(p))}"><span class="emo">${p.e}</span><span class="fr">${goTo(p)}</span><span class="vi">${p.vi}</span></button>`).join('')}</div>
   ${prBtns('allera')}</div>`),
 ilya:()=>view(bar('Dans …, il y a …')+`<div class="card"><h3>Ghi nhớ</h3><p class="note">Dùng để nói <b>trong một chỗ có những gì</b>.</p>
   <div class="rules"><div class="rule"><b>Dans + le / la / l' + chỗ</b><span>dans la trousse · dans le cartable · dans l'arbre</span></div>
@@ -650,8 +964,9 @@ function runQuiz(title,qs,key){
   const show=()=>{const q=qs[i];
     view(`<div class="qhead"><button class="back" data-go="home">✕</button><div class="prog"><span style="width:${i/qs.length*100}%"></span></div><b>${i+1}/${qs.length}</b></div>
     <div class="card qcard"><p class="instr">${title} · ${q.instr}</p>${q.passage?`<div class="passage">${q.passage} ${SB(q.passage,'🔊')}</div>`:''}${q.visual?`<div class="qvis">${q.visual}</div>`:''}${q.text?`<p class="qtext">${q.text}</p>`:''}${q.sub?`<p class="tr">${q.sub}</p>`:''}${q.say?SB(q.say,'🔊 Nghe lại'):''}
-    <div class="opts ${q.pics?'pics':''}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`);
+    ${q.input?INPUT_UI:`<div class="opts ${q.pics?'pics':''}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`}<div class="fb" id="fb"></div></div>`);
     if(q.say)setTimeout(()=>say(q.say),250);
+    if(q.input){wireInput(q,()=>score++,next);return}
     let locked=false;const btns=[...document.querySelectorAll('.opt')];
     btns.forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const k=+b.dataset.k;
       if(k===q.ans){b.classList.add('ok');score++;addStar();ding();$('#fb').innerHTML=`<p class="good">${pick(['Très bien ! 🎉','Bravo ! ⭐','Super ! 🌟','Excellent ! 👏'])}</p>`;
@@ -735,9 +1050,9 @@ function runSpeak(list){let i=0,good=0;
     view(`<div class="card end"><div class="big">🎤</div><h2>Bé nói tốt ${good} / ${list.length} câu!</h2><div class="row"><button class="btn" data-go="speak">🔁 Nói tiếp</button><button class="btn ghost" data-go="home">🏠 Trang chủ</button></div></div>`)};
   show()}
 /* ---------- reading ---------- */
-function readHome(){view(bar('Luyện đọc')+`<div class="card"><p class="note">8 bài đọc ngắn luyện theo kiểu bài A1 – A3, mỗi bài 4 câu hỏi (tổng ${READ_BANK.length} câu). Bé đọc to từng câu, sau đó trả lời câu hỏi. Nhớ ôn thêm bài A1 – A3 trong sách vàng nhé!</p>
+function readHome(){view(bar('Luyện đọc')+`<div class="card"><p class="note">${READS.length} bài đọc ngắn luyện theo kiểu bài A1 – A3, mỗi bài 4 câu hỏi (tổng ${READ_BANK.length} câu). Bé đọc to từng câu, sau đó trả lời câu hỏi. Nhớ ôn thêm bài A1 – A3 trong sách vàng nhé!</p>
   <div class="tiles">${READS.map((r,k)=>`<button class="tile c${k%4+1}" data-r="${k}"><span class="ic">${r.e}</span><b>Bài ${k+1} · ${r.t}</b>${best('read'+k)}</button>`).join('')}
-  <button class="tile big" data-go="readall"><span class="ic">🧠</span><span style="display:flex;flex-direction:column;gap:2px"><b>Đọc hiểu tổng hợp</b><em>Cả ${READ_BANK.length} câu hỏi của 8 bài, xáo trộn</em>${best('readall')}</span></button></div></div>`);
+  <button class="tile big" data-go="readall"><span class="ic">🧠</span><span style="display:flex;flex-direction:column;gap:2px"><b>Đọc hiểu tổng hợp</b><em>Cả ${READ_BANK.length} câu hỏi của ${READS.length} bài, xáo trộn</em>${best('readall')}</span></button></div></div>`);
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>readOne(+b.dataset.r))}
 function readOne(k){const r=READS[k];let vi=false;ROUTES['read'+k]=()=>readOne(k);
   const draw=()=>{view(bar(`Bài ${k+1} · ${r.t}`,'read')+`<div class="card"><div class="qvis">${r.e}</div><p class="note">Bấm vào từng câu để nghe. Bé chỉ tay và đọc theo.</p>
@@ -746,8 +1061,55 @@ function readOne(k){const r=READS[k];let vi=false;ROUTES['read'+k]=()=>readOne(k
    $('#tv').onclick=()=>{vi=!vi;draw()};$('#go').onclick=()=>runQuiz(`Bài ${k+1}`,shuffle(r.q).map(q=>qRead({r,q},false)),'read'+k)};
   draw()}
 
+/* ---------- v6 screens ---------- */
+const rowBtns=(k,t)=>`<div class="row frow"><b>${t}</b><button class="btn" data-p="${k}" data-n="10">10 câu</button><button class="btn ghost" data-p="${k}" data-n="0">Hết ${BANK[k].length} câu</button></div>`;
+Object.assign(ROUTES,{
+ maison:()=>view(bar('Ngôi nhà')+`<div class="card"><h3>La maison</h3><div class="qvis">${houseSVG()}</div><p class="note">Bấm vào thẻ để nghe. Phần tô vàng, viền đỏ là phần đang học.</p>
+  <div class="fc">${MAISON.map(it=>`<button class="f" data-s="${sid(it.fr)}">${vis(it)}<span class="fr">${it.fr}</span><span class="vi">${it.vi}</span></button>`).join('')}</div>${prBtns('maison')}</div>`),
+ jours:()=>{const today=JOURS[(new Date().getDay()+6)%7];view(bar('Các ngày trong tuần')+`<div class="card"><h3>Les jours de la semaine</h3>
+  <div class="row"><button class="btn" data-s="${sid(JOURS.map(x=>x.fr).join(', ')+'.')}">🔊 Hát cả tuần</button><button class="btn ghost" data-s="${sid("Aujourd'hui, c'est "+today.fr+'.')}">📅 Aujourd'hui, c'est ${today.fr}.</button></div>
+  <p class="note">Tên các ngày viết <b>chữ thường</b> (lundi, không viết Lundi), trừ khi đứng đầu câu. Tuần của người Pháp bắt đầu từ <b>lundi</b>.</p>
+  <div class="fc">${JOURS.map(it=>`<button class="f" data-s="${sid(it.fr)}">${vis(it)}<span class="fr">${it.fr}</span><span class="vi">${it.vi}</span></button>`).join('')}</div>
+  ${exl(["Après lundi, c'est mardi.","Avant dimanche, c'est samedi.","Le mercredi, je danse."])}${prBtns('jours')}</div>`)},
+ corps:()=>view(bar('Bộ phận cơ thể')+`<div class="card"><h3>Les parties du corps</h3><p class="note">Bấm vào thẻ để nghe. Bé chỉ vào bộ phận đó trên người mình và nói to theo!</p>
+  <div class="fc">${CORPS.map(it=>`<button class="f" data-s="${sid(it.fr)}">${vis(it)}<span class="fr">${it.fr}</span><span class="vi">${it.vi}</span></button>`).join('')}</div>
+  ${exl(["J'ai une tête.","J'ai deux yeux et un nez.","J'ai deux mains et deux pieds.","Je touche ma tête."])}${prBtns('corps')}</div>`),
+ conj:()=>view(bar('Chia động từ')+`<div class="card"><h3>Ghi nhớ</h3>
+  <div class="rules"><div class="rule"><b>Động từ đuôi -er</b><span>fermer, monter, sauter, danser, voler: bỏ -er rồi thêm đuôi</span></div>
+  <div class="rule"><b>-e · -es · -e</b><span>je · tu · il / elle</span></div><div class="rule"><b>-ons · -ez · -ent</b><span>nous · vous · ils / elles</span></div>
+  <div class="rule"><b>aller: đặc biệt</b><span>je vais, tu vas, il va, nous allons, vous allez, ils vont</span></div></div>
+  <p class="note">Đuôi <b>-e, -es, -ent</b> không đọc. Vì vậy <b>je danse, tu danses, ils dansent</b> đọc giống nhau; <b>nous dansons</b> và <b>vous dansez</b> nghe khác.</p></div>
+  <div class="conj">${Object.entries(CONJV).map(([inf,v])=>{const st=inf.slice(0,-2),er=inf!=='aller';
+   const rows=[["je",0],["tu",1],["il / elle",2],["nous",3],["vous",4],["ils / elles",5]].map(([p,i])=>{const f=v.f[i];
+     return `<button class="exl" data-s="${sid(p.split(' / ')[0]+' '+f)}"><span>${p}</span><b>${er?st+'<mark>'+f.slice(st.length)+'</mark>':f}</b></button>`}).join('');
+   return `<div class="card"><h3>${v.e} ${inf} <span class="tr">${v.vi}</span></h3><div class="ex">${rows}</div><button class="btn ghost" data-s="${sid(`je ${v.f[0]}, tu ${v.f[1]}, il ${v.f[2]}, nous ${v.f[3]}, vous ${v.f[4]}, ils ${v.f[5]}.`)}">🔊 Nghe cả bảng</button></div>`}).join('')}</div>
+  <div class="card">${prBtns('conj')}</div>`),
+ dude:()=>view(bar('de, d\', du, de la, de l\', des')+`<div class="card"><h3>Ghi nhớ</h3>
+  <div class="rules">${[["de + le = du","le garçon → du garçon"],["de + la = de la","la maison → de la maison"],["de + l' = de l'","l'école → de l'école"],["de + les = des","les enfants → des enfants"],["de + tên riêng","de Lan, de Lucas"],["d' + nguyên âm","d'Anne, d'Emma"]]
+    .map(([a,b])=>`<div class="rule"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  <h3>Dùng khi nào?</h3><div class="rules"><div class="rule"><b>“của”</b><span>le cartable du garçon · la trousse de Lan</span></div>
+  <div class="rule"><b>“từ, ra khỏi”</b><span>Il sort de la classe. Je descends du bus.</span></div><div class="rule"><b>“một ít” khi ăn, uống</b><span>Je mange du pain. Je bois de l'eau.</span></div></div>
+  ${exl(["C'est le cartable du garçon.","C'est la porte de la maison.","C'est la cour de l'école.","Ce sont les jouets des enfants.","C'est le ballon d'Anne.","Je mange de la soupe."])}${prBtns('dude')}</div>`),
+ pos:()=>view(bar('Vị trí: ở đâu?')+`<div class="card"><h3>Où est le chat ?</h3><p class="note">Bấm vào từng hình để nghe câu.</p>
+  <div class="fc">${[["sur","boite"],["sous","table"],["dans","boite"],["devant","boite"],["derrière","boite"],["à côté de","boite"]].map(([p,o])=>{const s=`Le chat est ${p} ${POSOBJ[o][0]}.`;
+    return `<button class="f" data-s="${sid(s)}">${scene(o,p,'🐈')}<span class="fr">${p}</span><span class="vi">${POSVI[p]}</span></button>`}).join('')}</div>
+  <p class="note">Chú ý: <b>à côté de</b> + le = <b>à côté du</b> (à côté du lit), + les = <b>à côté des</b>. Hỏi vị trí: <b>Où est … ?</b> Trả lời: <b>Il / Elle est sur …</b></p>
+  ${exl(["Le chat est sur la boîte.","Le chien est sous la table.","L'oiseau est dans l'arbre.","La poupée est devant la maison.","Le lapin est derrière l'arbre.","Le ballon est à côté de la boîte."])}${prBtns('pos')}</div>`),
+ phon:()=>view(bar('Phát âm')+`<div class="card"><h3>Các âm cần nhớ</h3><p class="note">Bấm vào từng từ để nghe, rồi đọc to theo.</p>
+  <div class="rules">${SOUNDS.map(g=>`<div class="rule"><b>âm “${g.l}”</b><span>viết: ${g.gr.join(', ')}</span><div class="chips">${g.w.slice(0,6).map(w=>`<button class="chip" data-s="${sid(w)}">${w}</button>`).join('')}</div></div>`).join('')}</div>
+  <h3>Cặp từ dễ nhầm</h3><div class="chips">${PAIRS.map(([[a],[b]])=>`<button class="chip" data-s="${sid(a+'. '+b+'.')}">${a} · ${b}</button>`).join('')}</div>
+  <h3>Âm câm</h3><p class="note">Chữ cái cuối từ như <b>t, d, s, x, z</b> và đuôi <b>-ent</b> của động từ thường không đọc: peti<mark>t</mark>, gran<mark>d</mark>, troi<mark>s</mark>, ils danse<mark>nt</mark>. Nhưng thêm <b>e</b> thì lại đọc: peti<b>te</b>, gran<b>de</b>.</p>
+  ${prBtns('phon')}</div>`),
+ match:()=>view(bar('Nối từ')+`<div class="card"><p class="note">Bấm một ô bên trái, rồi bấm ô hợp với nó bên phải. Mỗi lần chơi các cặp được xáo trộn khác.</p>
+  <div class="tiles">${Object.entries(MATCHES).map(([k,[t,ic]],i)=>`<button class="tile c${i%4+1}" data-m="${k}"><span class="ic">${ic}</span><b>${t}</b>${best('match_'+k)}</button>`).join('')}</div></div>`),
+ fill:()=>view(bar('Điền từ còn thiếu')+`<div class="card"><p class="note">Bé tự viết từ vào ô trống rồi bấm <b>Kiểm tra</b>. Bấm các nút é, è, à… để thêm dấu. Bấm 💡 Gợi ý để hiện chữ cái đầu.</p>
+  ${FILLS.map(([k,t])=>rowBtns(k,t)).join('')}${rowBtns('fill','🎲 Trộn tất cả')}<p class="note">Mỗi lần làm, thứ tự câu đều thay đổi.</p></div>`)
+});
+const FILLS=[['fill_conj','Chia động từ'],['fill_de','du, de la, des'],['fill_a','au, à la, aux'],['fill_adj','Tính từ'],['fill_pos','Vị trí'],['fill_day','Ngày trong tuần']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)runMatch(b.dataset.m)});
+
 home();
 
 </script>
-</body>
-</html>
+
+</body></html>
